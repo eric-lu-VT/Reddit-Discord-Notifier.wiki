@@ -56,4 +56,31 @@ Following the proceeding steps will get you the values you need.
 ### Part 5: Hosting Bot on AWS
 (Credit to [this guide](https://shiffman.net/a2z/bot-ec2); much of this part is adopted from it and adjusted for Java.)
 
+1) Download the corresponding ```.jar``` file (```Reddit-Discord-Bot-1.0-all.jar```) with ```gradle shadowJar```.
+   - Make sure your ```Config.java``` is complete before doing this.
+   - After running the gradle command, the ```.jar``` file can be found in the ```...\build\libs\``` directory.
+2) Set up a free AWS EC2 VPS (for one year), and host your bot on it.
+   - Go to the [Amazon EC2 Page](https://aws.amazon.com/ec2/?ec2-whats-new.sort-by=item.additionalFields.postDateTime&ec2-whats-new.sort-order=desc) and sign up for an account.
+   - Navigate to the [Amazon web services console.](https://us-east-2.console.aws.amazon.com/console/home?region=us-east-2)
+   - Click on "EC2" (top left of page).
+   - Select "Launch Instance".
+   - Select "Ubuntu Server 14.04 LTS (HVM), SSD Volume Type - ami-5189a661". (You are welcome to use others, but this one worked for me.)
+   - Pick "General Purpose" (free tier micro)
+   - Select "Review and Launch"; launch
+   - You’ll then see a prompt about your "key/pair". The key pair consists of a public key that AWS stores, and a private key file that you store. They come together in a file "something.pem" which you will need in order to login to your account. Select "create new pair" and enter a title for your key/pair.
+   - Download the key pair, and save it to somewhere you'll remember to find it on the computer.
+   - Now you should see a message that "Your instances are launching" (it may take a few minutes before they are available.)
+   - Select "View Instances." Record the "Public IPv4 address".
+3) Navigate terminal to the directory where you have your "pem" file. First you must make sure your key is not “publicly” viewable. This has to do with file permissions.
+   - Do ```$ chmod 400 yourkeyfile.pem``` to check.
+4) In the terminal, enter ```$ ssh -i "yourkeyfile.pem" ubuntu@[Instance Public IPv4 address]``` to login to the key, where [Instance Public IPv4 address] is the "Public IPv4 address" you recorded earlier.
+5) In the key, download Java 15 with the following commands:
+```
+$ wget -qO - https://adoptopenjdk.jfrog.io/adoptopenjdk/api/gpg/key/public | sudo apt-key add -
+$ sudo add-apt-repository --yes https://adoptopenjdk.jfrog.io/adoptopenjdk/deb/
+$ sudo apt-get install adoptopenjdk-15-hotspot
+```
+6) Upload the ```Reddit-Discord-Bot-1.0-all.jar``` file to the server.
+   - 
+
 Then, [follow this guide to get and setup a free AWS EC2 VPS (for one year), and host your bot on it.](https://shiffman.net/a2z/bot-ec2/)
