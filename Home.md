@@ -54,7 +54,7 @@ Following the proceeding steps will get you the values you need.
 - The URL with ```mongodb+srv:...``` corresponds to ```MONGOURI``` in ```"Config.java"```.
 
 ### Part 5: Hosting Bot on AWS
-(Credit to [this guide](https://shiffman.net/a2z/bot-ec2); much of this part is adopted from it and adjusted for Java.)
+(Credit to [this guide](https://shiffman.net/a2z/bot-ec2); much of this part is adopted from that guide, and adjusted correspondingly for Java.)
 
 1) Download the corresponding ```.jar``` file (```Reddit-Discord-Bot-1.0-all.jar```) with ```gradle shadowJar```.
    - Make sure your ```Config.java``` is complete before doing this.
@@ -80,8 +80,18 @@ $ wget -qO - https://adoptopenjdk.jfrog.io/adoptopenjdk/api/gpg/key/public | sud
 $ sudo add-apt-repository --yes https://adoptopenjdk.jfrog.io/adoptopenjdk/deb/
 $ sudo apt-get install adoptopenjdk-15-hotspot
 ```
-6) Upload the ```Reddit-Discord-Bot-1.0-all.jar``` file to the server.
+6) In the key, download tmux with the following commands:
+```
+$ sudo apt install tmux
+```
+   - This will allow the bot to run even when the terminal is closed.
+7) Upload the ```Reddit-Discord-Bot-1.0-all.jar``` file to the server.
    - You can do this with SFTP software like Cyberduck. Log onto Cyberduck with the "Public IPv4 address" as the Server and your ```.pem``` file uploaded as the SSH Private Key, as shown below: 
      ![img](https://i.imgur.com/aebzAIc.png)
-
-Then, [follow this guide to get and setup a free AWS EC2 VPS (for one year), and host your bot on it.](https://shiffman.net/a2z/bot-ec2/)
+     From there, it should be trivial to drag and drop the ```Reddit-Discord-Bot-1.0-all.jar``` file into Cyberduck, or direct upload the ```Reddit-Discord-Bot-1.0-all.jar``` file from its absolute path into Cyberduck.
+8) Start running the bot as follows:
+```
+$ tmux new -s bot
+$ java -jar Reddit-Discord-Bot-1.0-all.jar
+```
+   - After doing the above commands, it is safe to close the terminal. The bot will now run until something happens to your AWS EC2 VPS, or you tell it to stop with ```$ tmux kill-session``` in the key terminal.
