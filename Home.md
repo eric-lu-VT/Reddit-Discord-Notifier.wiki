@@ -88,7 +88,7 @@ $ sudo apt install tmux
 7) Upload the ```Reddit-Discord-Bot-1.0-all.jar``` file to the server.
    - You can do this with SFTP software like Cyberduck. Log onto Cyberduck with the "Public IPv4 address" as the Server and your ```.pem``` file uploaded as the SSH Private Key, as shown below: 
      ![img](https://i.imgur.com/aebzAIc.png)
-     From there, it should be trivial to drag and drop the ```Reddit-Discord-Bot-1.0-all.jar``` file into Cyberduck, or direct upload the ```Reddit-Discord-Bot-1.0-all.jar``` file from its absolute path into Cyberduck.
+     After logging in, it should be trivial to drag and drop the ```Reddit-Discord-Bot-1.0-all.jar``` file into Cyberduck, or direct upload the ```Reddit-Discord-Bot-1.0-all.jar``` file from its absolute path into Cyberduck.
 8) Start running the bot as follows:
 ```
 $ tmux new -s bot
