@@ -31,7 +31,7 @@ Following the proceeding steps will get you the values you need.
         - ```Send Messages```
         - ```Read Message History```
         - ```Use Slash Commands```
-        - ```View Channels```
+        - ```Read Messages/View Channels```
         - ```Embed Links```
     - Alternatively, you can give the bot ```Administrator``` and be done with it, although depending on the server you might not want to or be allowed to do so.
 8) After Step 7), Discord will auto generate a link to you. Go to that address. From there, you will be able to select which server(s) you'd like to add the bot to.
