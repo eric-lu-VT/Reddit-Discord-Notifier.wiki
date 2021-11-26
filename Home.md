@@ -51,7 +51,7 @@ Following the proceeding steps will get you the values you need.
 
 ### Part 4: Create MongoDB database
 [Follow this guide to create a free MongoDB Atlas cluster.](https://www.youtube.com/watch?v=rPqRyYJmx2g) 
-- The URL with ```mongodb+srv:...``` corresponds to ```MONGOUIR``` in ```"Config.java"```.
+- The URL with ```mongodb+srv:...``` corresponds to ```MONGOURI``` in ```"Config.java"```.
 
 ### Part 5: Hosting Bot on AWS
 (Credit to [this guide](https://shiffman.net/a2z/bot-ec2); much of this part is adopted from it and adjusted for Java.)
