@@ -81,6 +81,7 @@ $ sudo add-apt-repository --yes https://adoptopenjdk.jfrog.io/adoptopenjdk/deb/
 $ sudo apt-get install adoptopenjdk-15-hotspot
 ```
 6) Upload the ```Reddit-Discord-Bot-1.0-all.jar``` file to the server.
-   - 
+   - You can do this with SFTP software like Cyberduck. Log onto Cyberduck with the "Public IPv4 address" as the Server and your ```.pem``` file uploaded as the SSH Private Key, as shown below: 
+     [img](https://i.imgur.com/aebzAIc.png)
 
 Then, [follow this guide to get and setup a free AWS EC2 VPS (for one year), and host your bot on it.](https://shiffman.net/a2z/bot-ec2/)
